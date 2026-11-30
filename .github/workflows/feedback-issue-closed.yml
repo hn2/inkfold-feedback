@@ -3,9 +3,16 @@ name: Notify Inkfold when tester feedback is resolved
 on:
   issues:
     types: [closed]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Closed issue to send the close notification for again
+        required: true
+        type: number
 
 permissions:
   contents: read
+  issues: read
 
 jobs:
   notify-inkfold:
@@ -15,12 +22,26 @@ jobs:
         env:
           WEBHOOK_URL: ${{ secrets.INKFOLD_FEEDBACK_WEBHOOK_URL }}
           WEBHOOK_SECRET: ${{ secrets.INKFOLD_FEEDBACK_WEBHOOK_SECRET }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
-          test -n "$WEBHOOK_URL"
-          test -n "$WEBHOOK_SECRET"
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "::error::Repository secret INKFOLD_FEEDBACK_WEBHOOK_URL is not set"
+            exit 1
+          fi
+          if [ -z "$WEBHOOK_SECRET" ]; then
+            echo "::error::Repository secret INKFOLD_FEEDBACK_WEBHOOK_SECRET is not set"
+            exit 1
+          fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            state="$(gh issue view "$ISSUE_NUMBER" --repo "$REPOSITORY" --json state --jq .state 2>/dev/null || true)"
+            if [ "$state" != "CLOSED" ]; then
+              echo "::error::Issue #$ISSUE_NUMBER does not exist or is not closed (state: ${state:-not found}); nothing was sent"
+              exit 1
+            fi
+          fi
           payload="$(jq -cn \
             --arg action "closed" \
             --arg repository "$REPOSITORY" \

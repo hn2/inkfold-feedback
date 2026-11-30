@@ -1,7 +1,7 @@
-# Inkfold — Alpha Feedback
+# Inkfold — Beta Feedback
 
 This repository is for bug reports and product feedback during the Inkfold
-alpha. It contains no source code — it is an issue tracker only.
+beta. It contains no source code — it is an issue tracker only.
 
 Inkfold is built on the **FusionLayer** engine (https://fusionlayer.app),
 which provides the cross-model memory, the privacy modes, and the
@@ -18,7 +18,7 @@ It will use separate data from production.
 ## Before you start testing
 
 - [docs/KNOWLEDGE-BASE.md](docs/KNOWLEDGE-BASE.md) — what Inkfold is, the
-  feature tour, and what's solid vs. still rough in the alpha.
+  feature tour, and what's solid vs. still rough in the beta.
 - [docs/TEST-SCENARIOS.md](docs/TEST-SCENARIOS.md) — step-by-step scenarios
   to try per feature area.
 

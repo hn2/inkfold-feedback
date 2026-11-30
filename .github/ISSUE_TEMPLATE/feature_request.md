@@ -19,3 +19,6 @@ What should Inkfold do differently?
 ## Why it matters
 
 Who would this help and how often would you use it?
+
+## Client
+- Client: web (`app.inkfold.app`) / Windows desktop app / Android app

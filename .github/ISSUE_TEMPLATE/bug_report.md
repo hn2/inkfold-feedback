@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug found during the Inkfold alpha
+about: Report a bug found during the Inkfold beta
 title: ""
 labels: bug
 ---
@@ -32,11 +32,11 @@ labels: bug
 - [ ] Minor
 
 ## Environment
-- Inkfold environment: production (`app.inkfold.app`) / tester (`test.inkfold.app`) / local
-- App version:
-- Route:
-- OS/platform:
-- Browser/version:
+- Client: web (`app.inkfold.app`) / Windows desktop app / Android app
+- App version (desktop: status bar or Settings; Android: Settings):
+- OS and version:
+- Browser and version (web only):
+- Route or screen:
 
 ## Screenshots or logs
 
