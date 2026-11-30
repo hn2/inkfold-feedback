@@ -56,7 +56,7 @@ More about the engine: https://fusionlayer.app
 
 ## Feature tour
 
-Everything below is live in the alpha and fair game to test. Rough nav
+Everything below is live in the beta and fair game to test. Rough nav
 location is in parentheses — exact wording may drift as the UI changes.
 
 | Feature | What it does | Where to find it |
@@ -112,7 +112,7 @@ navigate at a given tier, that's exactly the kind of feedback we want (see
 
 ## What's solid vs. what's still rough
 
-Being upfront about this is deliberate — early alpha, bugs expected, and
+Being upfront about this is deliberate — early beta, bugs expected, and
 knowing what's still shaky helps you file more useful reports.
 
 **Should work well:**
@@ -131,7 +131,7 @@ knowing what's still shaky helps you file more useful reports.
   expect more issues there.
 - **Developer-workflow integrations** (CLI / editor / sync daemon) are still
   being stabilized — not part of the current testing scope.
-- It's genuinely early alpha — expect bugs. Report them; that's the point.
+- It's genuinely early beta — expect bugs. Report them; that's the point.
 
 ## Environments
 

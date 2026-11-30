@@ -16,3 +16,6 @@ labels: ux
 - Route:
 - OS/platform:
 - Browser/version:
+
+## Client
+- Client: web (`app.inkfold.app`) / Windows desktop app / Android app
