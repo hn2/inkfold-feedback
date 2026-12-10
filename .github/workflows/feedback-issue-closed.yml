@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   notify-inkfold:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, codex-ci]
     steps:
       - name: Send signed close event
         env:
